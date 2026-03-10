@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white font-weight-bold">
+                Registrar Película
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Título de la Película</label>
+                        <input type="text" name="titulo" class="form-control" placeholder="Ej: Avengers" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Género</label>
+                        <select name="id_genero" class="form-select" required>
+                            {% for g in generos %}
+                            <option value="{{ g.id }}">{{ g.descripcion }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Costo por Día (RD$)</label>
+                        <input type="number" name="costo" class="form-control" value="100" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 shadow-sm">Guardar Artículo</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h4 class="mb-3 text-secondary">Inventario de Películas</h4>
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Título</th>
+                            <th>Género</th>
+                            <th>Precio/Día</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in articulos %}
+                        <tr>
+                            <td><strong>{{ a.titulo }}</strong></td>
+                            <td>{{ a.genero_nombre }}</td>
+                            <td>RD$ {{ a.costo_renta }}</td>
+                            <td><span class="badge bg-info">Disponible</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

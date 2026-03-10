@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm border-0">
+            <h4 class="mb-3 text-primary">Nuevo Género</h4>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Descripción</label>
+                    <input type="text" name="descripcion" class="form-control" placeholder="Ej: Comedia" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Guardar Género</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card p-4 shadow-sm border-0">
+            <h4 class="mb-3 text-secondary">Listado de Géneros</h4>
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for g in generos %}
+                    <tr>
+                        <td>{{ g.id }}</td>
+                        <td>{{ g.descripcion }}</td>
+                        <td><span class="badge bg-success">{{ g.estado }}</span></td>
+                        <td class="text-center">
+                            <a href="/eliminar_genero/{{ g.id }}" 
+                               class="btn btn-danger btn-sm" 
+                               onclick="return confirm('¿Estás seguro de eliminar este género?')">
+                                <i class="bi bi-trash"></i> Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

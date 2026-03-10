@@ -1,0 +1,82 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Procesar Nueva Renta</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Empleado</label>
+                                <select name="empleado" class="form-select" required>
+                                    {% for e in empleados %}
+                                    <option value="{{ e.id }}">{{ e.nombre }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Cliente</label>
+                                <select name="cliente" class="form-select" required>
+                                    {% for c in clientes %}
+                                    <option value="{{ c.id }}">{{ c.nombre }} ({{ c.cedula }})</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Artículo / Película</label>
+                            <select name="articulo" id="selectArticulo" class="form-select" required onchange="calcularTotal()">
+                                <option value="" data-precio="0">-- Seleccione un artículo --</option>
+                                {% for a in articulos %}
+                                <option value="{{ a.id }}" data-precio="{{ a.costo_renta }}">{{ a.titulo }} - RD$ {{ a.costo_renta }}/día</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Días de Renta</label>
+                                <input type="number" name="dias" id="inputDias" class="form-control" value="1" min="1" oninput="calcularTotal()" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Monto Total</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">RD$</span>
+                                    <input type="text" id="displayTotal" class="form-control bg-light" readonly value="0.00">
+                                    <input type="hidden" name="total_oculto" id="totalOculto">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Comentario</label>
+                            <textarea name="comentario" class="form-control" rows="2"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100">Finalizar Renta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function calcularTotal() {
+    const select = document.getElementById('selectArticulo');
+    const dias = document.getElementById('inputDias').value;
+    const precio = select.options[select.selectedIndex].getAttribute('data-precio');
+    
+    const total = parseFloat(precio) * parseInt(dias);
+    
+    document.getElementById('displayTotal').value = total.toFixed(2);
+    document.getElementById('totalOculto').value = total.toFixed(2);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">Registrar Empleado</div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Nombre Completo</label>
+                        <input type="text" name="nombre" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Cédula (11 dígitos, sin guiones)</label>
+                        <input type="text" 
+                            name="cedula" 
+                            class="form-control" 
+                            placeholder="00100000000" 
+                            maxlength="11" 
+                            minlength="11" 
+                            pattern="\d{11}" 
+                            title="Debe contener exactamente 11 números, sin guiones ni espacios"
+                            required>
+                        <small class="text-muted">Ejemplo: 00112345678</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tanda</label>
+                        <select name="tanda" class="form-select">
+                            <option value="Matutina">Matutina</option>
+                            <option value="Vespertina">Vespertina</option>
+                            <option value="Nocturna">Nocturna</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">% Comisión</label>
+                        <input type="number" name="comision" class="form-control" step="0.1" value="5.0">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Fecha Ingreso</label>
+                        <input type="date" name="fecha" class="form-control" id="fecha_emp" required>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100">Guardar Empleado</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 text-center">
+            <div class="card-body">
+                <h4 class="text-secondary mb-3">Nómina de Empleados</h4>
+                <table class="table table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Tanda</th>
+                            <th>Comisión</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for e in empleados %}
+                        <tr>
+                            <td><strong>{{ e.nombre }}</strong><br><small class="text-muted">{{ e.cedula }}</small></td>
+                            <td>{{ e.tanda }}</td>
+                            <td>{{ e.porcentaje_comision }}%</td>
+                            <td><span class="badge bg-success">{{ e.estado }}</span></td>
+                            <td class="text-center">
+                                <a href="/eliminar_empleado/{{ e.id }}" 
+                                class="btn btn-outline-danger btn-sm"
+                                onclick="return confirm('¿Está seguro de que desea eliminar a este empleado?');">
+                                    <i class="bi bi-trash"></i> Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">No hay empleados registrados.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>document.getElementById('fecha_emp').valueAsDate = new Date();</script>
+{% endblock %}

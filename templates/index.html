@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm border border-primary-subtle">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-5 fw-bold text-primary">SISTEMA VIDEO CLUB APEC</h1>
+        <p class="col-md-12 fs-4 text-muted">Panel de Control - Fase 2: Gestión de Rentas y Devoluciones</p>
+        <hr class="my-4">
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="/rentar" class="btn btn-primary btn-lg px-4 gap-3 shadow">Nueva Renta</a>
+            <a href="/reportes" class="btn btn-outline-dark btn-lg px-4 shadow-sm">Ver Historial</a>
+        </div>
+    </div>
+</div>
+
+<div class="row text-center mb-5">
+    <div class="col-md-6">
+        <div class="card shadow border-0 bg-primary text-white h-100">
+            <div class="card-body py-4">
+                <h2 class="display-4 fw-bold">{{ total_rentas }}</h2>
+                <h5 class="text-uppercase mb-0 opacity-75">Rentas Registradas</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow border-0 bg-success text-white h-100">
+            <div class="card-body py-4">
+                <h2 class="display-4 fw-bold">RD$ {{ "{:,.2f}".format(ganancia) }}</h2>
+                <h5 class="text-uppercase mb-0 opacity-75">Ingresos Totales</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row text-center">
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4 border-0 h-100">
+            <div class="card-body">
+                <div class="mb-3 text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-tags" viewBox="0 0 16 16">
+                        <path d="M3 2v4.586l7 7L14.586 9l-7-7H3zM2 2a1 1 0 0 1 1-1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 2 6.586V2z"/>
+                        <path d="M5.5 5.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm0 1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/>
+                    </svg>
+                </div>
+                <h5 class="card-title">Catálogo</h5>
+                <p class="card-text text-muted small">Administra los géneros y artículos disponibles en el sistema.</p>
+                <a href="/generos" class="btn btn-sm btn-outline-primary w-100">Configurar Géneros</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4 border-0 h-100 opacity-75 bg-light">
+            <div class="card-body">
+                <div class="mb-3 text-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-people" viewBox="0 0 16 16">
+                        <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 0 1 1h8zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816zM4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275zM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+                    </svg>
+                </div>
+                <h5 class="card-title">Clientes</h5>
+                <p class="card-text text-muted small">Registro de usuarios y límites de crédito (Próximamente).</p>
+                <button class="btn btn-sm btn-secondary w-100" disabled>Mantenimiento</button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4 border-0 h-100 opacity-75 bg-light">
+            <div class="card-body">
+                <div class="mb-3 text-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-gear" viewBox="0 0 16 16">
+                        <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/>
+                        <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.902 3.433 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.585.405 1.17 1.17l-.16.291a1.873 1.873 0 0 0 1.115 2.693l.319.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.405 1.585-1.17 1.17l-.291-.16a1.873 1.873 0 0 0-2.692 1.115l-.094.319c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.584-.405-1.17-1.17l.159-.291a1.873 1.873 0 0 0-1.115-2.692l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094a1.873 1.873 0 0 0 1.115-2.692l-.159-.291c-.415-.764.405-1.585 1.17-1.17l.292.16a1.873 1.873 0 0 0 2.692-1.115l.094-.319z"/>
+                    </svg>
+                </div>
+                <h5 class="card-title">Configuración</h5>
+                <p class="card-text text-muted small">Ajustes del sistema y perfiles de empleados.</p>
+                <button class="btn btn-sm btn-secondary w-100" disabled>Mantenimiento</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

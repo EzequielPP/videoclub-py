@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+
+# Flask
+instance/
+.webassets-cache
+
+# Database (Si usas SQLite, no lo subas)
+*.db
+*.sqlite
+
+# IDEs
+.vscode/
+.idea/
