@@ -1,52 +1,81 @@
-{% extends "layout.html" %}
-
-{% block content %}
+{% extends "layout.html" %} {% block content %}
 <div class="card shadow-sm border-0">
-    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
-        <h4 class="mb-0">Historial de Rentas Realizadas</h4>
-        <a href="/rentar" class="btn btn-primary btn-sm">+ Nueva Renta</a>
+  <div
+    class="card-header bg-dark text-white d-flex justify-content-between align-items-center"
+  >
+    <h4 class="mb-0">Historial de Rentas Realizadas</h4>
+    <div class="d-flex gap-2">
+      <a href="/rentar" class="btn btn-primary btn-sm">+ Nueva Renta</a>
+
+      <a href="/exportar_pdf" class="btn btn-danger btn-sm shadow-sm">
+        <i class="bi bi-file-earmark-pdf"></i> PDF
+      </a>
+
+      <a
+        href="/limpiar_reportes"
+        class="btn btn-outline-light btn-sm shadow-sm"
+        onclick="
+          return confirm(
+            '¿Estás seguro de que deseas eliminar permanentemente todas las rentas devueltas?',
+          );
+        "
+      >
+        <i class="bi bi-trash"></i> Limpiar Finalizados
+      </a>
     </div>
-    <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover mb-0">
-                <thead class="table-light">
-                    <tr>
-                        <th>No.</th>
-                        <th>Cliente</th>
-                        <th>Artículo/Película</th>
-                        <th>Días</th>
-                        <th>Total</th>
-                        <th>Estado</th>
-                        <th class="text-center">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for r in rentas %}
-                    <tr>
-                        <td><strong>#{{ r.no_renta }}</strong></td>
-                        <td>{{ r.id_cliente }}</td> <td>{{ r.id_articulo }}</td> <td>{{ r.cantidad_dias }}</td>
-                        <td class="text-success fw-bold">RD$ {{ "{:,.2f}".format(r.monto_dia * r.cantidad_dias) }}</td>
-                        <td>
-                            <span class="badge {% if r.estado == 'Activa' %}bg-info{% else %}bg-secondary{% endif %}">
-                                {{ r.estado }}
-                            </span>
-                        </td>
-                        <td class="text-center">
-                            <a href="/eliminar_renta/{{ r.no_renta }}" 
-                               class="btn btn-outline-danger btn-sm"
-                               onclick="return confirm('¿Está seguro de que desea anular esta renta? Esta acción no se puede deshacer.')">
-                                <i class="bi bi-trash-fill"></i> Anular
-                            </a>
-                        </td>
-                    </tr>
-                    {% else %}
-                    <tr>
-                        <td colspan="7" class="text-center py-4 text-muted">No hay rentas registradas aún.</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+  </div>
+
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>No.</th>
+            <th>Cliente</th>
+            <th>Película</th>
+            <th>Monto</th>
+            <th>Estado</th>
+            <th class="text-center">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rentas %}
+          <tr>
+            <td>{{ r.no_renta }}</td>
+            <td>{{ r.nombre_cliente }}</td>
+            <td>{{ r.titulo_pelicula }}</td>
+            <td>RD$ {{ "{:,.2f}".format(r.monto_renta|default(0)) }}</td>
+            <td>
+              <span
+                class="badge {% if r.estado == 'Activa' %}bg-warning text-dark{% else %}bg-success{% endif %}"
+              >
+                {{ r.estado }}
+              </span>
+            </td>
+            <td class="text-center">
+              {% if r.estado == 'Activa' %}
+              <a
+                href="/devolver/{{ r.no_renta }}"
+                class="btn btn-sm btn-primary"
+                onclick="return confirm('¿Confirmar recepción?');"
+              >
+                <i class="bi bi-arrow-return-left"></i> Procesar Devolución
+              </a>
+              {% else %}
+              <div class="text-success fw-bold">
+                <i class="bi bi-check-circle-fill"></i> Devuelto
+              </div>
+              <small class="text-muted">
+                el {{ r.fecha_devolucion if r.fecha_devolucion else
+                'Recientemente' }}
+              </small>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
+  </div>
 </div>
 {% endblock %}

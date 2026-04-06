@@ -1,0 +1,102 @@
+{% extends "layout.html" %} {% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card shadow border-0">
+      <div class="card-header bg-primary text-white">Nuevo Cliente</div>
+      <div class="card-body">
+        <form method="POST">
+          <div class="mb-2">
+            <label>Nombre</label>
+            <input type="text" name="nombre" class="form-control" required />
+          </div>
+          <div class="mb-2">
+            <label>Cédula</label>
+            <input
+              type="text"
+              name="cedula"
+              class="form-control"
+              maxlength="11"
+              required
+            />
+          </div>
+          <div class="mb-2">
+            <label>Teléfono</label>
+            <input
+              type="text"
+              name="telefono"
+              class="form-control"
+              placeholder="809-000-0000"
+            />
+          </div>
+          <div class="mb-2">
+            <label>Tipo</label>
+            <select name="tipo" class="form-select">
+              <option value="Física">Persona Física</option>
+              <option value="Jurídica">Persona Jurídica</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label>Límite Crédito</label>
+            <input
+              type="number"
+              name="limite"
+              class="form-control"
+              value="2000"
+              min="0"
+              step="0.01"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label>Dirección</label>
+            <textarea name="direccion" class="form-control" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            Guardar Cliente
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card shadow border-0">
+      <div class="card-body">
+        <table class="table table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Nombre</th>
+              <th>Cédula</th>
+              <th>Tipo</th>
+              <th>Límite</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in clientes %}
+            <tr>
+              <td><strong>{{ c.nombre }}</strong></td>
+              <td>{{ c.cedula }}</td>
+              <td>{{ c.tipo_persona }}</td>
+              <td>RD$ {{ "{:,.2f}".format(c.limite_credito) }}</td>
+              <td class="text-center">
+                <a
+                  href="/eliminar_cliente/{{ c.id }}"
+                  class="btn btn-outline-danger btn-sm"
+                  onclick="
+                    return confirm(
+                      '¿Seguro que deseas eliminar a este cliente?',
+                    );
+                  "
+                >
+                  <i class="bi bi-person-x"></i> Eliminar
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
